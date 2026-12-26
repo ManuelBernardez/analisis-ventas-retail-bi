@@ -1,0 +1,20 @@
+# --- Entorno de Python (se reconstruye con requirements.txt) ---
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Notas personales ---
+AYUDAMEMORIA.md
+
+# --- Material de la práctica que no es trabajo propio ---
+solucion/
+LEEME.txt
+Guía de práctica*.docx
+
+# --- Archivos temporales de Office, Power BI y editores ---
+~$*
+*.pbix.bak
+.vscode/
+Thumbs.db
+desktop.ini

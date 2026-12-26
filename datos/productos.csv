@@ -1,0 +1,50 @@
+producto_id;nombre;categoria;marca;voluminoso;precio_lista_dic2026;costo_dic2026
+P001;Cochecito Viena Travel System;Cochecitos;Nido;Sí;949999;579946
+P002;Cochecito Lisboa 3 en 1;Cochecitos;Brote;Sí;869999;477865
+P003;Cochecito Roma Liviano;Cochecitos;Brote;Sí;619999;345544
+P004;Cochecito Oslo Paraguas;Cochecitos;Brote;Sí;329999;184772
+P005;Cochecito Praga Doble;Cochecitos;Nido;Sí;1099999;660885
+P006;Cochecito Milán Reversible;Cochecitos;Nido;Sí;749999;458355
+P007;Butaca Andes i-Size 0-13 kg;Butacas;Brote;Sí;289999;175167
+P008;Butaca Patagonia 9-36 kg;Butacas;Andar;Sí;359999;210833
+P009;Butaca Puna Isofix 360°;Butacas;Kiwi;Sí;479999;291946
+P010;Butaca Delta 0-25 kg;Butacas;Kiwi;Sí;319999;179714
+P011;Booster Iguazú;Butacas;Nido;Sí;99999;57558
+P012;Cuna Funcional Sauce;Cunas y moisés;Nido;Sí;589999;313969
+P013;Cuna de Viaje Pampa;Cunas y moisés;Kiwi;Sí;239999;130896
+P014;Moisés Mecedor Electrónico;Cunas y moisés;Andar;Sí;549999;311845
+P015;Colecho Lago;Cunas y moisés;Kiwi;Sí;419999;218350
+P016;Colchón Cuna 120x60;Cunas y moisés;Kiwi;Sí;129999;76442
+P017;Silla de Comer Bilbao;Sillas de comer;Brote;Sí;239999;132219
+P018;Silla de Comer Plegable Nube;Sillas de comer;Brote;Sí;169999;97366
+P019;Silla Evolutiva Roble;Sillas de comer;Brote;Sí;299999;153186
+P020;Asiento Booster de Mesa;Sillas de comer;Brote;Sí;59999;32369
+P021;Peluche Caminador Perro;Juguetes;Kiwi;No;159999;78103
+P022;Gimnasio de Actividades Selva;Juguetes;Brote;No;119999;54293
+P023;Andador Musical;Juguetes;Nido;No;139999;67054
+P024;Cubos Apilables;Juguetes;Andar;No;24999;11848
+P025;Mordillo Sensorial;Juguetes;Nido;No;14999;6818
+P026;Mesa de Actividades;Juguetes;Brote;No;189999;87896
+P027;Libro de Tela;Juguetes;Brote;No;19999;9647
+P028;Sonajero Estrella;Juguetes;Nido;No;12999;5840
+P029;Mamadera Anticólicos 260 ml;Alimentación;Brote;No;18999;9307
+P030;Set Platos con Ventosa;Alimentación;Kiwi;No;22999;11179
+P031;Esterilizador Eléctrico;Alimentación;Kiwi;No;129999;64378
+P032;Extractor de Leche Eléctrico;Alimentación;Brote;No;189999;94268
+P033;Vaso Antiderrame;Alimentación;Brote;No;12999;6182
+P034;Calientamamaderas;Alimentación;Kiwi;No;79999;40428
+P035;Bañera con Soporte;Higiene y cuidado;Nido;No;89999;38110
+P036;Cambiador Plegable;Higiene y cuidado;Brote;No;69999;34114
+P037;Termómetro Digital;Higiene y cuidado;Brote;No;39999;17028
+P038;Aspirador Nasal;Higiene y cuidado;Andar;No;24999;11530
+P039;Kit de Higiene;Higiene y cuidado;Brote;No;32999;15483
+P040;Chupete Silicona x2;Higiene y cuidado;Brote;No;9999;4526
+P041;Puerta de Seguridad Metálica;Seguridad;Nido;No;101499;50279
+P042;Monitor de Bebé con Video;Seguridad;Kiwi;No;219999;108567
+P043;Protectores de Esquinas x8;Seguridad;Nido;No;14999;7850
+P044;Traba para Cajones x6;Seguridad;Kiwi;No;11999;6299
+P045;Manta de Algodón;Textil;Andar;No;34999;14831
+P046;Saco de Dormir;Textil;Brote;No;44999;17217
+P047;Set de Sábanas Cuna;Textil;Kiwi;No;39999;15391
+P048;Mochila Portabebé Ergonómica;Textil;Kiwi;No;149999;58160
+P049;Bolso Maternal;Textil;Brote;No;89999;40704

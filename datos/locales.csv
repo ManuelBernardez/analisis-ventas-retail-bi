@@ -1,0 +1,9 @@
+local_id;nombre;localidad;provincia;canal;m2;apertura
+L01;Unicenter;Martínez;Buenos Aires;Tienda;210;2019-04-01
+L02;Abasto;CABA;CABA;Tienda;160;2020-02-10
+L03;Alto Palermo;CABA;CABA;Tienda;140;2018-09-01
+L04;DOT Baires;CABA;CABA;Tienda;180;2021-05-15
+L05;Paseo del Sol;Córdoba;Córdoba;Tienda;150;2022-03-01
+L06;Alto Rosario;Rosario;Santa Fe;Tienda;150;2022-08-20
+L07;Oeste Shopping;Haedo;Buenos Aires;Tienda;170;2026-03-14
+ONL;Tienda Online;—;Nacional;Online;0;2019-01-01

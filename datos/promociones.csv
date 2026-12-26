@@ -1,0 +1,9 @@
+promo_id;nombre;inicio;fin;tipo;valor;canal;categoria
+PR01;Hot Sale 2025;2025-05-12;2025-05-14;Descuento;20;Online;Todas
+PR02;Día del Niño 2025;2025-08-01;2025-08-17;Descuento;15;Todos;Juguetes
+PR03;CyberMonday 2025;2025-11-03;2025-11-05;Descuento;25;Online;Todas
+PR04;Navidad 2025;2025-12-10;2025-12-24;Descuento;10;Todos;Juguetes
+PR05;Hot Sale 2026;2026-05-11;2026-05-13;Descuento;20;Online;Todas
+PR06;6 cuotas sin interés en cochecitos;2026-07-01;2026-07-31;Cuotas;6;Todos;Cochecitos
+PR07;Día del Niño 2026;2026-08-01;2026-08-16;Descuento;15;Todos;Juguetes
+PR08;CyberMonday 2026;2026-11-02;2026-11-04;Descuento;25;Online;Todas
