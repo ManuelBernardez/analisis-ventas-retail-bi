@@ -4,6 +4,14 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
+# --- Datos generados por limpiar.py (se regeneran corriendo el script) ---
+# Se publica solo el reporte de calidad, no los CSV limpios.
+datos_limpios/*.csv
+
+# --- Base de DuckDB, si alguna vez la guardo en archivo ---
+*.duckdb
+*.duckdb.wal
+
 # --- Notas personales ---
 AYUDAMEMORIA.md
 
@@ -18,3 +26,6 @@ Guía de práctica*.docx
 .vscode/
 Thumbs.db
 desktop.ini
+
+# --- Borradores de etapas futuras (no se publican) ---
+borradores/

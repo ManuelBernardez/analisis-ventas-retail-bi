@@ -5,10 +5,12 @@
 ## Problema
 <!-- Qué pidió el gerente, en 3 líneas. -->
 
+Pedido completo y requerimientos: [docs/pedido_gerente.md](docs/pedido_gerente.md).
+
 ## Datos
 <!-- Origen (ficticio), tamaño, período y problemas de calidad encontrados. -->
 
-Los archivos de datos no están en el repositorio. Para correr el proyecto, ponelos en `datos/` (separador `;`, UTF-8).
+Los archivos originales están en `datos/` (separador `;`, UTF-8) y no se modifican: todo lo derivado lo genera el script de limpieza.
 
 ## Proceso
 <!-- Limpieza en Python, SQL en DuckDB, modelo estrella y DAX en Power BI. -->
@@ -31,10 +33,10 @@ pip install -r requirements.txt
 
 ## Estructura
 ```
-datos/           originales (no se versionan)
-datos_limpios/   lo que genera el script de limpieza (no se versiona)
-mi_solucion/     código: limpieza, consultas SQL, notebooks
-powerbi/         archivo .pbix
-informe/         informe de una página y capturas
-docs/            diccionario de datos y bitácora de decisiones
+datos/           originales (no se modifican)
+datos_limpios/   generado por el script de limpieza (solo se publica el reporte de calidad)
+notebooks/       exploración y análisis
+docs/            pedido del gerente, KPIs y diccionario de datos
 ```
+
+Las carpetas se suman a medida que avanza el proyecto: `scripts/` (limpieza y alerta de stock), `powerbi/` (archivo .pbix) e `informe/` (informe de una página y capturas).
