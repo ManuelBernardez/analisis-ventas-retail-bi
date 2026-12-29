@@ -1,19 +1,8 @@
-# Tablero de ventas para una cadena de artículos para bebés (datos ficticios)
+# Tablero de ventas para una cadena de artículos para bebés
 
 > Proyecto de práctica con datos **ficticios** de "Pequeños Pasos", una cadena inventada de artículos para bebés con 7 tiendas y un canal online. No son datos de ninguna empresa real.
 
 **Herramientas:** Python (pandas), SQL (DuckDB), Power BI y Git.
-
-## Estado
-
-- [x] Diagnóstico de calidad del archivo de ventas
-- [x] Limpieza automatizada en Python, con reporte de calidad
-- [x] Pregunta 1: caída de Unicenter en octubre
-- [x] Pregunta 2: promoción de 6 cuotas sin interés
-- [ ] Preguntas 3 y 4: crecimiento real y online
-- [ ] Modelo estrella y tablero en Power BI
-- [ ] Alerta de quiebre de stock
-- [ ] Informe para el gerente
 
 ## Problema
 
@@ -45,13 +34,27 @@ El archivo de ventas trae errores de carga, que se midieron antes de limpiar ([d
 4. **Análisis** ([notebook](notebooks/01_preguntas_gerente.ipynb)). Hipótesis por pregunta, contrastadas con SQL: primero se valida, después se compara, se descompone y recién al final se concluye.
 5. **Power BI.** Modelo estrella, medidas DAX y tablero. _En curso._
 
+## Estado
+
+- [x] Diagnóstico de calidad del archivo de ventas
+- [x] Limpieza automatizada en Python, con reporte de calidad
+- [x] Pregunta 1: caída de Unicenter en octubre
+- [x] Pregunta 2: promoción de 6 cuotas sin interés
+- [x] Pregunta 3: crecimiento real
+- [x] Pregunta 4: online contra tiendas
+- [ ] Modelo estrella y tablero en Power BI
+- [ ] Alerta de quiebre de stock
+- [ ] Informe para el gerente
+
 ## Hallazgos
 
 **Unicenter quedó 14% debajo del objetivo de octubre por un quiebre de stock de sus dos cochecitos más vendidos.** Estuvieron en cero del 8 al 18 de octubre, y los clientes no se llevaron otros modelos: se perdieron entre $11 M y $16 M en ventas. No fue un problema de datos ni un objetivo exagerado, porque los demás locales cumplieron.
 
 **La promoción de 6 cuotas sin interés en cochecitos perdió unos $16 M.** En julio se vendieron casi los mismos cochecitos que en un julio normal. Lo que cambió fue la forma de pago: 7 de cada 10 se pagaron en 6 cuotas, casi siempre clientes que iban a comprar igual. La financiación costó $21 M, y el margen de las pocas ventas extra no llegó a $5,3 M.
 
-_Los hallazgos de las preguntas 3 y 4 se suman a medida que avanza el análisis._
+**Las ventas crecieron 48% en pesos, pero solo 13% en volumen, y las tiendas de siempre apenas 2%.** Unos 31 puntos del crecimiento son suba de precios. Del crecimiento real, el 55% lo aporta el local nuevo de Haedo y el 31% el online.
+
+**El online ya es el 17% de las ventas y crece más del doble que las tiendas en volumen** (27% contra 11%). En Hot Sale y CyberMonday vende casi el triple sin quitarles ventas a las tiendas. Pero en los dos últimos eventos se quedó sin butacas justo en los días pico.
 
 ## Automatización
 
