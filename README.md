@@ -29,14 +29,18 @@ Los archivos originales están en `datos/` (separador `;`, UTF-8) y no se modifi
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
+python scripts/limpiar.py
 ```
+
+El script lee todos los `datos/ventas_*.csv`, así que un mes nuevo se procesa con solo dejar el archivo en `datos/`. Genera `datos_limpios/ventas_limpias.csv`, `filas_descartadas.csv` y `reporte_calidad.txt`.
 
 ## Estructura
 ```
 datos/           originales (no se modifican)
 datos_limpios/   generado por el script de limpieza (solo se publica el reporte de calidad)
 notebooks/       exploración y análisis
-docs/            pedido del gerente, KPIs y diccionario de datos
+scripts/         procesos repetibles: limpieza
+docs/            pedido del gerente, KPIs, diccionario de datos y registro de decisiones
 ```
 
-Las carpetas se suman a medida que avanza el proyecto: `scripts/` (limpieza y alerta de stock), `powerbi/` (archivo .pbix) e `informe/` (informe de una página y capturas).
+Las carpetas se suman a medida que avanza el proyecto: `powerbi/` (archivo .pbix) e `informe/` (informe de una página y capturas).

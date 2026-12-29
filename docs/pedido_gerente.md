@@ -22,7 +22,7 @@
 
 ## Indicadores y datos por pregunta
 
-Definiciones de cada KPI en [kpis.md](kpis.md). Consultas que prueban cada hipótesis en `notebooks/02_preguntas_gerente.ipynb`.
+Definiciones de cada KPI en [kpis.md](kpis.md). Consultas que prueban cada hipótesis en `notebooks/01_preguntas_gerente.ipynb`.
 
 | Pregunta | Indicador(es) | Datos necesarios | Hipótesis iniciales |
 |----------|---------------|------------------|---------------------|

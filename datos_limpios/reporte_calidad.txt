@@ -1,0 +1,56 @@
+REPORTE DE CALIDAD · VENTAS
+Generado: 2026-12-28 23:56
+
+Archivos leídos
+  ventas_2025_2026.csv           162.353
+
+Filas leídas                                           162.353
+
+Correcciones
+  Duplicados exactos eliminados (D2)                     1.305
+  Fechas dd/mm/aaaa convertidas (D3)                     9.473
+  Importes con coma decimal corregidos (D4)              3.949
+  Nombres de local corregidos (D5)                       4.119
+  Locales recuperados desde el ticket (D6)                 329
+
+Descartes (detalle en filas_descartadas.csv)
+  Sin local (D6)                                           176
+  Producto inexistente (D7)                                 59
+  Cantidad de 50 o más (D8)                                  2
+
+Conservadas y marcadas
+  Devoluciones (D9)                                      1.569
+
+Filas finales                                          160.811
+
+Para revisar
+  Cantidades entre 4 y 49 (no se descartan)                  0
+  Importe que no cuadra con precio × cantidad                0
+  Tickets con más de un local                                0
+  Productos que no están en el maestro: P999 (59)
+
+Ventas netas por mes (control)
+  Mes            Filas          Ventas netas
+  2025-01        5.201           573.382.969
+  2025-02        4.910           561.365.964
+  2025-03        6.399           741.564.275
+  2025-04        5.886           675.638.740
+  2025-05        6.765           792.651.602
+  2025-06        6.256           776.444.144
+  2025-07        6.578           809.577.523
+  2025-08        7.693           932.570.083
+  2025-09        6.411           841.039.330
+  2025-10        7.321         1.007.039.790
+  2025-11        7.243           963.139.617
+  2025-12       10.126         1.366.083.001
+  2026-01        5.509           795.742.594
+  2026-02        5.326           785.241.843
+  2026-03        6.789         1.025.156.073
+  2026-04        6.813         1.028.166.319
+  2026-05        8.111         1.267.107.545
+  2026-06        7.042         1.122.127.119
+  2026-07        7.507         1.229.992.234
+  2026-08        9.089         1.453.132.472
+  2026-09        7.128         1.245.505.068
+  2026-10        8.476         1.458.239.954
+  2026-11        8.232         1.456.534.989
