@@ -37,3 +37,7 @@ material_estudio/
 *.pbix
 powerbi/**/.pbi/localSettings.json
 powerbi/**/.pbi/cache.abf
+
+# --- Salidas de la automatización ---
+logs/
+datos_limpios/ultimo_mensaje_alerta.txt

@@ -62,7 +62,7 @@ El script de limpieza lee todos los `datos/ventas_*.csv` que encuentre, así que
 
 Si encuentra algo que no sabe tratar, como un formato de fecha nuevo, se detiene con un error y no genera archivos a medias. Lo que conviene revisar sin frenar la carga, como cantidades inusuales o nombres de local nuevos, queda en el reporte.
 
-_La alerta de quiebre de stock se suma en una próxima etapa._
+Después de la limpieza corre una alerta de quiebre de stock (`scripts/alerta_stock.py`). Lista los productos en cero en cada local y deja un mensaje listo para mandar por mail o Teams. `scripts/actualizar.bat` encadena los dos pasos y deja un registro de cada corrida, y se puede programar con el Programador de tareas de Windows. El detalle está en [docs/automatizacion.md](docs/automatizacion.md).
 
 ## Cómo correrlo
 
