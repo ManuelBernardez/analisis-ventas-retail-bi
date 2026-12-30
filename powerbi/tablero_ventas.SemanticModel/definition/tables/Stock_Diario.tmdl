@@ -1,0 +1,53 @@
+table Stock_Diario
+	lineageTag: 9b4fed73-e40b-44ef-9961-879951291e92
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f52af503-89df-4cf8-b686-0b3f2fd761f8
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column local_id
+		dataType: string
+		lineageTag: 716235e9-fb63-47b3-899b-9f2c9669517b
+		summarizeBy: none
+		sourceColumn: local_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto_id
+		dataType: string
+		lineageTag: 5ab54a59-f866-4024-8bc8-d95c4da8b729
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_unidades
+		dataType: int64
+		formatString: 0
+		lineageTag: d295d158-4c03-4b2d-bac5-98aa84aa0cdf
+		summarizeBy: sum
+		sourceColumn: stock_unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stock_Diario = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\stock_diario.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"fecha", type date}, {"local_id", type text}, {"producto_id", type text}, {"stock_unidades", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

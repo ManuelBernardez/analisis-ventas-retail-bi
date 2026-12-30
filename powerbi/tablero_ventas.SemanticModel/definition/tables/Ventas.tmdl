@@ -1,0 +1,144 @@
+table Ventas
+	lineageTag: 0c73044f-c8ad-435d-8d33-34098f0deae3
+
+	column ticket_id
+		dataType: string
+		lineageTag: 1ea4559e-6bf5-481d-be14-fa7fd406dd2d
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9fc940c3-9739-485d-9c01-62b677e98b2f
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column local_id
+		dataType: string
+		lineageTag: 70990d26-8092-4688-8eb6-0ce994f0f4d1
+		summarizeBy: none
+		sourceColumn: local_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto_id
+		dataType: string
+		lineageTag: 017661fc-6c75-4e1a-92a1-22f08a94e093
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 48009367-460a-4268-87e6-772d7bdfca57
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_unitario
+		dataType: double
+		lineageTag: affd838c-4dd7-4e26-9ec1-18a7d99cae50
+		summarizeBy: sum
+		sourceColumn: precio_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column descuento_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cdee147-f2f8-4f19-95c9-42a9cc9c1b6a
+		summarizeBy: none
+		sourceColumn: descuento_pct
+
+		annotation SummarizationSetBy = User
+
+	column importe
+		dataType: double
+		lineageTag: 0b721284-845b-47f0-a065-5d216526a0e2
+		summarizeBy: sum
+		sourceColumn: importe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costo_unitario
+		dataType: double
+		lineageTag: 3e277ed1-ae4d-4f21-af50-fd97a08a351a
+		summarizeBy: sum
+		sourceColumn: costo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costo_total
+		dataType: double
+		lineageTag: 5b84ef08-7a85-45b4-a0f3-2a18116ef886
+		summarizeBy: sum
+		sourceColumn: costo_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column medio_pago
+		dataType: string
+		lineageTag: bb08cd5f-a707-4d08-bab1-42c09c6c1c38
+		summarizeBy: none
+		sourceColumn: medio_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuotas
+		dataType: int64
+		formatString: 0
+		lineageTag: aca15a27-cb26-450f-866a-9f319ff2cebf
+		summarizeBy: none
+		sourceColumn: cuotas
+
+		annotation SummarizationSetBy = User
+
+	column promo_id
+		dataType: string
+		lineageTag: 2c51883e-462c-4334-96d1-d2685683a86e
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_devolucion
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9a34db44-326d-4023-ab7c-815e296bd4e3
+		summarizeBy: none
+		sourceColumn: es_devolucion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos_limpios\ventas_limpias.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ticket_id", type text}, {"fecha", type date}, {"local_id", type text}, {"producto_id", type text}, {"cantidad", Int64.Type}, {"precio_unitario", type number}, {"descuento_pct", Int64.Type}, {"importe", type number}, {"costo_unitario", type number}, {"costo_total", type number}, {"medio_pago", type text}, {"cuotas", Int64.Type}, {"promo_id", type text}, {"es_devolucion", type logical}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

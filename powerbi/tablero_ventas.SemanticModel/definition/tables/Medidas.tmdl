@@ -1,0 +1,176 @@
+table Medidas
+	lineageTag: 61e3b7df-edc4-4c3f-8a8c-94994449e127
+
+	/// Suma del importe. Las devoluciones restan, porque su importe es negativo.
+	measure 'Ventas Netas' = SUM ( Ventas[importe] )
+		formatString: #,0
+		displayFolder: 1. Ventas
+		lineageTag: 8fe0b4a8-2aaa-431c-a92d-b9ccb1b46b72
+
+	/// Unidades netas: las devoluciones restan.
+	measure Unidades = SUM ( Ventas[cantidad] )
+		formatString: #,0
+		displayFolder: 1. Ventas
+		lineageTag: eee1e8c7-a9d3-4c2c-914c-413a997f9bd9
+
+	/// Tickets distintos con al menos una línea de venta. Las devoluciones no cuentan como compra.
+	measure Tickets =
+			CALCULATE (
+			    DISTINCTCOUNT ( Ventas[ticket_id] ),
+			    Ventas[es_devolucion] = FALSE ()
+			)
+		formatString: #,0
+		displayFolder: 1. Ventas
+		lineageTag: 155857f7-111e-454f-9a18-f1f15d2936a4
+
+	/// Venta por ticket, sin devoluciones.
+	measure 'Ticket Promedio' =
+			DIVIDE (
+			    CALCULATE ( [Ventas Netas], Ventas[es_devolucion] = FALSE () ),
+			    [Tickets]
+			)
+		formatString: #,0
+		displayFolder: 1. Ventas
+		lineageTag: 7feec036-730d-4c02-91e7-c0dfe9d71bd2
+
+	/// Unidades por ticket, sin devoluciones. No depende de la inflación.
+	measure 'Unidades por Ticket' =
+			DIVIDE (
+			    CALCULATE ( [Unidades], Ventas[es_devolucion] = FALSE () ),
+			    [Tickets]
+			)
+		formatString: 0.00
+		displayFolder: 1. Ventas
+		lineageTag: 85f5561e-7e28-4780-ae9f-fab39ba9f3d3
+
+	/// Costo de la mercadería vendida. Negativo en las devoluciones, igual que el importe.
+	measure Costo = SUM ( Ventas[costo_total] )
+		formatString: #,0
+		displayFolder: 2. Rentabilidad
+		lineageTag: 233e734b-88ba-452c-a887-8243751038da
+
+	measure 'Margen Bruto' = [Ventas Netas] - [Costo]
+		formatString: #,0
+		displayFolder: 2. Rentabilidad
+		lineageTag: 5d274a05-5f05-4572-9680-556899bf5b10
+
+	/// Margen bruto sobre ventas netas. No descuenta el costo financiero de las cuotas.
+	measure 'Margen %' = DIVIDE ( [Margen Bruto], [Ventas Netas] )
+		formatString: 0.0%
+		displayFolder: 2. Rentabilidad
+		lineageTag: dfd4d5ef-101b-4b91-bbaf-d58836ac5715
+
+	/// Ventas del mismo período del año anterior. Solo toma las fechas hasta la última venta cargada, para comparar enero-noviembre con enero-noviembre y no contra el año completo.
+	measure 'Ventas AA' =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			VAR FechasConDatos =
+			    FILTER ( VALUES ( Calendario[Date] ), Calendario[Date] <= UltimaFecha )
+			RETURN
+			    CALCULATE ( [Ventas Netas], SAMEPERIODLASTYEAR ( FechasConDatos ) )
+		formatString: #,0
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: 2df7250c-e9b4-41b6-88b6-ec7b94dad043
+
+	measure 'Crec. Ventas %' = DIVIDE ( [Ventas Netas] - [Ventas AA], [Ventas AA] )
+		formatString: 0.0%
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: 689bd97a-f6d5-4baa-abe9-d728289ba3bd
+
+	/// Unidades del mismo período del año anterior, con el mismo corte en la última venta cargada.
+	measure 'Unidades AA' =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			VAR FechasConDatos =
+			    FILTER ( VALUES ( Calendario[Date] ), Calendario[Date] <= UltimaFecha )
+			RETURN
+			    CALCULATE ( [Unidades], SAMEPERIODLASTYEAR ( FechasConDatos ) )
+		formatString: #,0
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: f5115b8d-becd-4c53-b917-a603c6f48072
+
+	/// Crecimiento en volumen: no lo afecta la inflación.
+	measure 'Crec. Unidades %' = DIVIDE ( [Unidades] - [Unidades AA], [Unidades AA] )
+		formatString: 0.0%
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: 7b3b058c-fa6f-42e9-984e-d3427ef92ea4
+
+	/// Crecimiento en pesos solo de las tiendas abiertas antes de 2025 (mismas tiendas). Saca el efecto de las aperturas.
+	measure 'Crec. Ventas Mismas Tiendas %' =
+			CALCULATE (
+			    [Crec. Ventas %],
+			    Locales[canal] = "Tienda",
+			    Locales[apertura] < DATE ( 2025, 1, 1 )
+			)
+		formatString: 0.0%
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: a8be1fa7-5b67-48b0-95d9-fb02a0c9bd86
+
+	/// Crecimiento en unidades de las mismas tiendas.
+	measure 'Crec. Unidades Mismas Tiendas %' =
+			CALCULATE (
+			    [Crec. Unidades %],
+			    Locales[canal] = "Tienda",
+			    Locales[apertura] < DATE ( 2025, 1, 1 )
+			)
+		formatString: 0.0%
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: eb8141db-81ec-4ba0-bc57-6b7f97f4cf5c
+
+	measure Objetivo = SUM ( Objetivos[objetivo_ventas] )
+		formatString: #,0
+		displayFolder: 4. Objetivos
+		lineageTag: cdae5aa7-c488-4793-8e13-a780ec6699e5
+
+	/// Ventas netas sobre el objetivo. 100% es llegar justo.
+	measure 'Cumplimiento %' = DIVIDE ( [Ventas Netas], [Objetivo] )
+		formatString: 0.0%
+		displayFolder: 4. Objetivos
+		lineageTag: 22662fb2-5fd1-47bb-9e12-731bd86a58f5
+
+	/// Ventas del online sobre el total de todos los canales. ALL(Locales) saca el filtro de local del denominador.
+	measure '% Online' =
+			DIVIDE (
+			    CALCULATE ( [Ventas Netas], Locales[canal] = "Online" ),
+			    CALCULATE ( [Ventas Netas], ALL ( Locales ) )
+			)
+		formatString: 0.0%
+		displayFolder: 5. Canales
+		lineageTag: 68f9038c-5ade-4e70-bd75-57048afc9c1e
+
+	measure 'Ventas en 6 Cuotas' = CALCULATE ( [Ventas Netas], Ventas[cuotas] = 6 )
+		formatString: #,0
+		displayFolder: 6. Promociones
+		lineageTag: 3e849e32-f54b-4f56-9f8f-4e24596387f9
+
+	measure '% en 6 Cuotas' = DIVIDE ( [Ventas en 6 Cuotas], [Ventas Netas] )
+		formatString: 0.0%
+		displayFolder: 6. Promociones
+		lineageTag: 0ec91562-5440-491f-8512-433de7b32186
+
+	/// Lo que cuesta financiar las 6 cuotas: 8% del importe, según el gerente.
+	measure 'Costo Financiero Cuotas' = [Ventas en 6 Cuotas] * 0.08
+		formatString: #,0
+		displayFolder: 6. Promociones
+		lineageTag: 38dfc7a1-b0e9-424f-9b38-244d66acadd7
+
+	/// Cantidad de días con stock en cero, por la combinación de local y producto que esté filtrada.
+	measure 'Días sin Stock' =
+			CALCULATE (
+			    COUNTROWS ( Stock_Diario ),
+			    Stock_Diario[stock_unidades] = 0
+			)
+		formatString: #,0
+		displayFolder: 7. Stock
+		lineageTag: 17d1acb8-f5bd-44bc-ab3b-83acb6c38cb8
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

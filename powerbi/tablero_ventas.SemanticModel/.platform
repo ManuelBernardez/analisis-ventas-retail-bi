@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "tablero_ventas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8695778c-f7d4-4c80-ac64-97c6adf1a39d"
+  }
+}

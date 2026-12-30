@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 207.99999999999989
+          },
+          "nodeIndex": "Locales",
+          "nodeLineageTag": "c047ad77-ad25-419d-8c1c-ee0cc6a0c623",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 326.99999999999989,
+            "y": 0
+          },
+          "nodeIndex": "Objetivos",
+          "nodeLineageTag": "2d2e102a-aa18-4d53-92fd-8ea8ce2f14f0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 608.99999999999977,
+            "y": 404.2027742105052
+          },
+          "nodeIndex": "Productos",
+          "nodeLineageTag": "f8bdbb48-0d40-4c52-8330-1cc8f20b63b3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 945.342551455865,
+            "y": 414.92155126055803
+          },
+          "nodeIndex": "Promociones",
+          "nodeLineageTag": "efc6a86a-d6ed-4350-bdc8-d841b1706e8e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 325.52827935628983,
+            "y": 595.17364988293571
+          },
+          "nodeIndex": "Stock_Diario",
+          "nodeLineageTag": "9b4fed73-e40b-44ef-9961-879951291e92",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 328.81865638570014,
+            "y": 227.99999999999989
+          },
+          "nodeIndex": "Ventas",
+          "nodeLineageTag": "0c73044f-c8ad-435d-8d33-34098f0deae3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 754.99999999999966,
+            "y": 0
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "7986a09c-ddad-41f2-94d3-5cf13933f5b4",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1229.3425514558649,
+            "y": 329.58682494146785
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "61e3b7df-edc4-4c3f-8a8c-94994449e127",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100.00000000000004,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

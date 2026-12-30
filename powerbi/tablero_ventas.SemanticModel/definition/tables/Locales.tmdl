@@ -1,0 +1,82 @@
+table Locales
+	lineageTag: c047ad77-ad25-419d-8c1c-ee0cc6a0c623
+
+	column local_id
+		dataType: string
+		lineageTag: 7d53193e-5f0d-4587-aff6-f6e5fc37f948
+		summarizeBy: none
+		sourceColumn: local_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: ee7a1308-a788-4239-8d94-76d0d75bf03f
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column localidad
+		dataType: string
+		lineageTag: 6b1ff7c6-aa12-4eed-b2f0-289dd258874f
+		summarizeBy: none
+		sourceColumn: localidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column provincia
+		dataType: string
+		lineageTag: 10bc1763-6136-446f-8523-7910bce06da0
+		summarizeBy: none
+		sourceColumn: provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: b6223200-7a61-4686-818d-343acb5b864a
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column m2
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e844a7d-5537-4119-8c26-186ffe18d26a
+		summarizeBy: none
+		sourceColumn: m2
+
+		annotation SummarizationSetBy = User
+
+	column apertura
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e8eb9dc8-3dc3-4153-b1a0-b5d8ee898424
+		summarizeBy: none
+		sourceColumn: apertura
+
+		variation Variation
+			isDefault
+			relationship: 7c4cbd2b-105b-4a8e-82a9-bec1f9aa59fe
+			defaultHierarchy: LocalDateTable_f4282bcc-de38-4492-88b6-053def2fea18.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Locales = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\locales.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"local_id", type text}, {"nombre", type text}, {"localidad", type text}, {"provincia", type text}, {"canal", type text}, {"m2", Int64.Type}, {"apertura", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Ventas","Productos","Objetivos","Locales","Promociones","Stock_Diario","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Ventas
+ref table DateTableTemplate_2101aa48-bd18-4d0f-8f71-f1d7445a0ef0
+ref table Productos
+ref table Objetivos
+ref table Locales
+ref table LocalDateTable_f4282bcc-de38-4492-88b6-053def2fea18
+ref table Promociones
+ref table LocalDateTable_26801b4b-0b6f-46d4-9f90-500ccf31b75f
+ref table LocalDateTable_ed844ecb-89a3-4a82-86c0-09a90972199e
+ref table Stock_Diario
+ref table Calendario
+ref table Medidas
+
+ref cultureInfo en-US
+

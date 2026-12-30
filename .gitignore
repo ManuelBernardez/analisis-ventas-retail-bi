@@ -32,3 +32,8 @@ borradores/
 
 # --- Material de estudio personal ---
 material_estudio/
+
+# --- Power BI: se versiona el proyecto .pbip (texto), no el binario ni la caché local ---
+*.pbix
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

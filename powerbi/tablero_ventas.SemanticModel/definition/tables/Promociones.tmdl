@@ -1,0 +1,98 @@
+table Promociones
+	lineageTag: efc6a86a-d6ed-4350-bdc8-d841b1706e8e
+
+	column promo_id
+		dataType: string
+		lineageTag: 42306890-632b-401f-a59f-b7738e922606
+		summarizeBy: none
+		sourceColumn: promo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: 51219204-7170-4d57-a5e0-3c680aade7bd
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a9752979-910b-42b0-9081-1c0c3639ad84
+		summarizeBy: none
+		sourceColumn: inicio
+
+		variation Variation
+			isDefault
+			relationship: e1917d47-faa0-4cd7-b217-e2f880ef96d8
+			defaultHierarchy: LocalDateTable_26801b4b-0b6f-46d4-9f90-500ccf31b75f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 16b434a9-1ff4-4a99-9288-94387075b1a2
+		summarizeBy: none
+		sourceColumn: fin
+
+		variation Variation
+			isDefault
+			relationship: 9973c730-ac70-4030-abe5-be415e7edd97
+			defaultHierarchy: LocalDateTable_ed844ecb-89a3-4a82-86c0-09a90972199e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tipo
+		dataType: string
+		lineageTag: 3152e1c5-96e6-42c2-a093-17f87f02e940
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		dataType: int64
+		formatString: 0
+		lineageTag: 23f4fbb9-8098-4d55-a3a9-1e63a274fe61
+		summarizeBy: sum
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: 0c2dd012-d821-4c72-bb41-2b8dd2587833
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 3037a867-20d1-4124-8cac-61341cbf3a9e
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Promociones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\promociones.csv"),[Delimiter=";", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"promo_id", type text}, {"nombre", type text}, {"inicio", type date}, {"fin", type date}, {"tipo", type text}, {"valor", Int64.Type}, {"canal", type text}, {"categoria", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

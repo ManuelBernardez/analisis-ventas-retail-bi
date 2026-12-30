@@ -1,0 +1,51 @@
+relationship 7c4cbd2b-105b-4a8e-82a9-bec1f9aa59fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Locales.apertura
+	toColumn: LocalDateTable_f4282bcc-de38-4492-88b6-053def2fea18.Date
+
+relationship e1917d47-faa0-4cd7-b217-e2f880ef96d8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Promociones.inicio
+	toColumn: LocalDateTable_26801b4b-0b6f-46d4-9f90-500ccf31b75f.Date
+
+relationship 9973c730-ac70-4030-abe5-be415e7edd97
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Promociones.fin
+	toColumn: LocalDateTable_ed844ecb-89a3-4a82-86c0-09a90972199e.Date
+
+relationship AutoDetected_3a6f2f2b-c12e-4e27-9417-f59add4f02d2
+	fromColumn: Ventas.local_id
+	toColumn: Locales.local_id
+
+relationship AutoDetected_2323b769-fa98-4fe4-b9e5-d4527798cf74
+	fromColumn: Objetivos.local_id
+	toColumn: Locales.local_id
+
+relationship AutoDetected_3c3c8324-0208-43a0-ad10-ae4565db06ac
+	fromColumn: Stock_Diario.local_id
+	toColumn: Locales.local_id
+
+relationship AutoDetected_ec4e7f32-114b-46cc-92bd-c3e0f4fe80d7
+	fromColumn: Ventas.producto_id
+	toColumn: Productos.producto_id
+
+relationship AutoDetected_5c463cef-3745-4d55-a07b-3560cd6100db
+	fromColumn: Stock_Diario.producto_id
+	toColumn: Productos.producto_id
+
+relationship c56682da-85c9-becb-d0d1-624234a3e903
+	fromColumn: Objetivos.Fecha
+	toColumn: Calendario.Date
+
+relationship a6890c24-f971-e4c0-f4d5-8cd59e30a097
+	fromColumn: Stock_Diario.fecha
+	toColumn: Calendario.Date
+
+relationship cdd0e488-75dd-b48c-ecc5-8ec87272cf57
+	fromColumn: Ventas.fecha
+	toColumn: Calendario.Date
+
+relationship ffd55527-f3a1-15aa-95e2-867dc0459594
+	fromColumn: Ventas.promo_id
+	toColumn: Promociones.promo_id
+

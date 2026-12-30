@@ -1,0 +1,71 @@
+table Calendario
+	lineageTag: 7986a09c-ddad-41f2-94d3-5cf13933f5b4
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 329e06a1-d86e-4bfd-9fbf-809adc5be748
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		formatString: 0
+		lineageTag: 22fe5e0b-579a-4c54-b210-2e2301a37d41
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		formatString: 0
+		lineageTag: a4cb47f6-18e1-4ff5-b2bd-918e6e012ce0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = User
+
+	column 'Mes nombre'
+		lineageTag: 97255e7e-39b6-40cd-965c-f3ace9c3f31d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año-Mes
+		lineageTag: f584b01d-f7f9-42e2-aa2a-e224820310ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año-Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Día semana'
+		lineageTag: 5d145cdb-9d56-4186-94c6-6e1f45f40b1a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Día semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Año", YEAR ( [Date] ),
+				    "Mes", MONTH ( [Date] ),
+				    "Mes nombre", FORMAT ( [Date], "mmm" ),
+				    "Año-Mes", FORMAT ( [Date], "yyyy-mm" ),
+				    "Día semana", FORMAT ( [Date], "dddd" )
+				)
+
+	annotation PBI_Id = 6fb0f50d3c04445f81461d9bdf2cfbbe
+

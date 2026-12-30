@@ -1,0 +1,75 @@
+table Productos
+	lineageTag: f8bdbb48-0d40-4c52-8330-1cc8f20b63b3
+
+	column producto_id
+		dataType: string
+		lineageTag: c9d83387-e18f-43f3-809b-ed674cede4b2
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: 94cf2454-0f43-491f-bbf0-9f4416ca4fd5
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 5d33c710-b964-4342-b1f5-02cb94563c94
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column marca
+		dataType: string
+		lineageTag: 3e5017df-a436-4849-b6d4-410e11057621
+		summarizeBy: none
+		sourceColumn: marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column voluminoso
+		dataType: string
+		lineageTag: f4f129a7-0520-414f-910b-6731e620639f
+		summarizeBy: none
+		sourceColumn: voluminoso
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_lista_dic2026
+		dataType: int64
+		formatString: 0
+		lineageTag: 85da3e6a-ae7c-4b0e-a7f4-dca2eb6d526d
+		summarizeBy: sum
+		sourceColumn: precio_lista_dic2026
+
+		annotation SummarizationSetBy = Automatic
+
+	column costo_dic2026
+		dataType: int64
+		formatString: 0
+		lineageTag: bf2d0ab8-6375-439e-85bc-20c787795883
+		summarizeBy: sum
+		sourceColumn: costo_dic2026
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\productos.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"producto_id", type text}, {"nombre", type text}, {"categoria", type text}, {"marca", type text}, {"voluminoso", type text}, {"precio_lista_dic2026", Int64.Type}, {"costo_dic2026", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

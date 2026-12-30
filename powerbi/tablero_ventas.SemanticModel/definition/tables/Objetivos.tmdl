@@ -1,0 +1,64 @@
+table Objetivos
+	lineageTag: 2d2e102a-aa18-4d53-92fd-8ea8ce2f14f0
+
+	column local_id
+		dataType: string
+		lineageTag: eff1a4e7-2757-44aa-bdb3-11fcc690abe9
+		summarizeBy: none
+		sourceColumn: local_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: ad3f6957-d63b-4f05-a64a-cfd5b9a183b7
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cee3663-92cf-438c-9451-4aa14c26f937
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = User
+
+	column objetivo_ventas
+		dataType: int64
+		formatString: 0
+		lineageTag: dc34eb25-f486-4606-a922-992ef54745f8
+		summarizeBy: sum
+		sourceColumn: objetivo_ventas
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: afadb359-5c20-45c9-8bbe-b13f7e5d393e
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Objetivos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\objetivos_mensuales.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"local_id", type text}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"objetivo_ventas", Int64.Type}}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Tipo cambiado", "Fecha", each #date([anio], [mes], 1), type date)
+				in
+				    #"Personalizada agregada"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
