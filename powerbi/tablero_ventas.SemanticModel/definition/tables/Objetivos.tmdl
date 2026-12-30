@@ -51,7 +51,7 @@ table Objetivos
 		mode: import
 		source =
 				let
-				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\objetivos_mensuales.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Origen = Csv.Document(File.Contents(CarpetaProyecto & "datos\objetivos_mensuales.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"local_id", type text}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"objetivo_ventas", Int64.Type}}),
 				    #"Personalizada agregada" = Table.AddColumn(#"Tipo cambiado", "Fecha", each #date([anio], [mes], 1), type date)

@@ -63,7 +63,7 @@ table Productos
 		mode: import
 		source =
 				let
-				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\productos.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Origen = Csv.Document(File.Contents(CarpetaProyecto & "datos\productos.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"producto_id", type text}, {"nombre", type text}, {"categoria", type text}, {"marca", type text}, {"voluminoso", type text}, {"precio_lista_dic2026", Int64.Type}, {"costo_dic2026", Int64.Type}})
 				in

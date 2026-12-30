@@ -132,7 +132,7 @@ table Ventas
 		mode: import
 		source =
 				let
-				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos_limpios\ventas_limpias.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Origen = Csv.Document(File.Contents(CarpetaProyecto & "datos_limpios\ventas_limpias.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"ticket_id", type text}, {"fecha", type date}, {"local_id", type text}, {"producto_id", type text}, {"cantidad", Int64.Type}, {"precio_unitario", type number}, {"descuento_pct", Int64.Type}, {"importe", type number}, {"costo_unitario", type number}, {"costo_total", type number}, {"medio_pago", type text}, {"cuotas", Int64.Type}, {"promo_id", type text}, {"es_devolucion", type logical}})
 				in

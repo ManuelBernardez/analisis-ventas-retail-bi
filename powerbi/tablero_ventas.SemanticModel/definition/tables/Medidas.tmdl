@@ -3,7 +3,7 @@ table Medidas
 
 	/// Suma del importe. Las devoluciones restan, porque su importe es negativo.
 	measure 'Ventas Netas' = SUM ( Ventas[importe] )
-		formatString: #,0
+		formatString: \$#,0
 		displayFolder: 1. Ventas
 		lineageTag: 8fe0b4a8-2aaa-431c-a92d-b9ccb1b46b72
 
@@ -29,7 +29,7 @@ table Medidas
 			    CALCULATE ( [Ventas Netas], Ventas[es_devolucion] = FALSE () ),
 			    [Tickets]
 			)
-		formatString: #,0
+		formatString: \$#,0
 		displayFolder: 1. Ventas
 		lineageTag: 7feec036-730d-4c02-91e7-c0dfe9d71bd2
 
@@ -45,12 +45,12 @@ table Medidas
 
 	/// Costo de la mercadería vendida. Negativo en las devoluciones, igual que el importe.
 	measure Costo = SUM ( Ventas[costo_total] )
-		formatString: #,0
+		formatString: \$#,0
 		displayFolder: 2. Rentabilidad
 		lineageTag: 233e734b-88ba-452c-a887-8243751038da
 
 	measure 'Margen Bruto' = [Ventas Netas] - [Costo]
-		formatString: #,0
+		formatString: \$#,0
 		displayFolder: 2. Rentabilidad
 		lineageTag: 5d274a05-5f05-4572-9680-556899bf5b10
 
@@ -67,11 +67,16 @@ table Medidas
 			    FILTER ( VALUES ( Calendario[Date] ), Calendario[Date] <= UltimaFecha )
 			RETURN
 			    CALCULATE ( [Ventas Netas], SAMEPERIODLASTYEAR ( FechasConDatos ) )
-		formatString: #,0
+		formatString: \$#,0
 		displayFolder: 3. Comparación con el año anterior
 		lineageTag: 2df7250c-e9b4-41b6-88b6-ec7b94dad043
 
-	measure 'Crec. Ventas %' = DIVIDE ( [Ventas Netas] - [Ventas AA], [Ventas AA] )
+	/// Solo tiene sentido con un único año elegido: si no, compara varios años juntos y queda vacía.
+	measure 'Crec. Ventas %' =
+			IF (
+			    HASONEVALUE ( Calendario[Año] ),
+			    DIVIDE ( [Ventas Netas] - [Ventas AA], [Ventas AA] )
+			)
 		formatString: 0.0%
 		displayFolder: 3. Comparación con el año anterior
 		lineageTag: 689bd97a-f6d5-4baa-abe9-d728289ba3bd
@@ -88,7 +93,11 @@ table Medidas
 		lineageTag: f5115b8d-becd-4c53-b917-a603c6f48072
 
 	/// Crecimiento en volumen: no lo afecta la inflación.
-	measure 'Crec. Unidades %' = DIVIDE ( [Unidades] - [Unidades AA], [Unidades AA] )
+	measure 'Crec. Unidades %' =
+			IF (
+			    HASONEVALUE ( Calendario[Año] ),
+			    DIVIDE ( [Unidades] - [Unidades AA], [Unidades AA] )
+			)
 		formatString: 0.0%
 		displayFolder: 3. Comparación con el año anterior
 		lineageTag: 7b3b058c-fa6f-42e9-984e-d3427ef92ea4
@@ -115,8 +124,15 @@ table Medidas
 		displayFolder: 3. Comparación con el año anterior
 		lineageTag: eb8141db-81ec-4ba0-bc57-6b7f97f4cf5c
 
-	measure Objetivo = SUM ( Objetivos[objetivo_ventas] )
-		formatString: #,0
+	/// Objetivo de ventas hasta el último mes con ventas cargadas. Sin este corte, un mes todavía sin ventas (diciembre) baja el cumplimiento.
+	measure Objetivo =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			RETURN
+			    CALCULATE (
+			        SUM ( Objetivos[objetivo_ventas] ),
+			        KEEPFILTERS ( Calendario[Date] <= UltimaFecha )
+			    )
+		formatString: \$#,0
 		displayFolder: 4. Objetivos
 		lineageTag: cdae5aa7-c488-4793-8e13-a780ec6699e5
 
@@ -137,7 +153,7 @@ table Medidas
 		lineageTag: 68f9038c-5ade-4e70-bd75-57048afc9c1e
 
 	measure 'Ventas en 6 Cuotas' = CALCULATE ( [Ventas Netas], Ventas[cuotas] = 6 )
-		formatString: #,0
+		formatString: \$#,0
 		displayFolder: 6. Promociones
 		lineageTag: 3e849e32-f54b-4f56-9f8f-4e24596387f9
 
@@ -148,7 +164,7 @@ table Medidas
 
 	/// Lo que cuesta financiar las 6 cuotas: 8% del importe, según el gerente.
 	measure 'Costo Financiero Cuotas' = [Ventas en 6 Cuotas] * 0.08
-		formatString: #,0
+		formatString: \$#,0
 		displayFolder: 6. Promociones
 		lineageTag: 38dfc7a1-b0e9-424f-9b38-244d66acadd7
 
@@ -161,6 +177,270 @@ table Medidas
 		formatString: #,0
 		displayFolder: 7. Stock
 		lineageTag: 17d1acb8-f5bd-44bc-ab3b-83acb6c38cb8
+
+	/// Diferencia entre el cumplimiento y el 100%: negativo si el local quedó abajo del objetivo.
+	measure 'Desvío vs Objetivo %' = IF ( NOT ISBLANK ( [Cumplimiento %] ), [Cumplimiento %] - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4. Objetivos
+		lineageTag: fe70ea93-898a-4867-9cf5-d9395cf28930
+
+	measure 'Ticket Promedio AA' =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			VAR FechasConDatos =
+			    FILTER ( VALUES ( Calendario[Date] ), Calendario[Date] <= UltimaFecha )
+			RETURN
+			    CALCULATE ( [Ticket Promedio], SAMEPERIODLASTYEAR ( FechasConDatos ) )
+		formatString: \$#,0
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: 1a2d52bf-a7eb-4369-b848-7a16ca6b3476
+
+	measure 'Margen % AA' =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			VAR FechasConDatos =
+			    FILTER ( VALUES ( Calendario[Date] ), Calendario[Date] <= UltimaFecha )
+			RETURN
+			    CALCULATE ( [Margen %], SAMEPERIODLASTYEAR ( FechasConDatos ) )
+		formatString: 0.0%
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: 920e7a69-8c2a-4874-8a91-51ee4db5d2aa
+
+	measure '% Online AA' =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			VAR FechasConDatos =
+			    FILTER ( VALUES ( Calendario[Date] ), Calendario[Date] <= UltimaFecha )
+			RETURN
+			    CALCULATE ( [% Online], SAMEPERIODLASTYEAR ( FechasConDatos ) )
+		formatString: 0.0%
+		displayFolder: 3. Comparación con el año anterior
+		lineageTag: 2bb1b71e-82d3-428e-bb4e-44c8f22c2507
+
+	/// Con comparación, el crecimiento. En un año completo, cuánto se vendió en el tramo que se compara con el año en curso. Si no, el mejor mes.
+	measure 'Texto Ventas' =
+			VAR Corte = [Corte Comparable]
+			VAR Meses = ADDCOLUMNS ( SUMMARIZE ( Calendario, Calendario[Año], Calendario[Mes], Calendario[Mes nombre] ), "@v", [Ventas Netas] )
+			VAR Mejor = TOPN ( 1, FILTER ( Meses, NOT ISBLANK ( [@v] ) ), [@v], DESC )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        [Hay Comparación], FORMAT ( [Crec. Ventas %], "+0.0%;-0.0%", "es-AR" ) & " vs año anterior",
+			        NOT ISBLANK ( Corte ) && NOT ISBLANK ( [Ventas Netas] ),
+			            "$" & FORMAT ( CALCULATE ( [Ventas Netas], KEEPFILTERS ( Calendario[Date] <= Corte ) ) / 1000000, "#,0", "es-AR" ) & " M " & [Texto Tramo],
+			        "Mejor mes: " & MAXX ( Mejor, Calendario[Mes nombre] & " " & Calendario[Año] ) & " ($" & FORMAT ( MAXX ( Mejor, [@v] ) / 1000000, "#,0", "es-AR" ) & " M)"
+			    )
+		displayFolder: 8. Textos del tablero
+
+	/// Crecimiento total y de las mismas tiendas. En un año completo, las unidades del tramo comparable. Si no, unidades por ticket.
+	measure 'Texto Unidades' =
+			VAR Corte = [Corte Comparable]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        [Hay Comparación],
+			            FORMAT ( [Crec. Unidades %], "+0.0%;-0.0%", "es-AR" ) & "  ·  mismas tiendas " & FORMAT ( [Crec. Unidades Mismas Tiendas %], "+0.0%;-0.0%", "es-AR" ),
+			        NOT ISBLANK ( Corte ) && NOT ISBLANK ( [Unidades] ),
+			            FORMAT ( CALCULATE ( [Unidades], KEEPFILTERS ( Calendario[Date] <= Corte ) ) / 1000, "#,0.0", "es-AR" ) & " mil " & [Texto Tramo],
+			        FORMAT ( [Unidades por Ticket], "0.0", "es-AR" ) & " unidades por ticket"
+			    )
+		displayFolder: 8. Textos del tablero
+
+	/// Crecimiento del ticket. Sin comparación, cantidad de tickets.
+	measure 'Texto Ticket' =
+			IF (
+			    [Hay Comparación],
+			    FORMAT ( DIVIDE ( [Ticket Promedio], [Ticket Promedio AA] ) - 1, "+0.0%;-0.0%", "es-AR" ) & " vs año anterior",
+			    FORMAT ( [Tickets], "#,0", "es-AR" ) & " tickets"
+			)
+		displayFolder: 8. Textos del tablero
+
+	/// Diferencia en puntos porcentuales (pp) contra el año anterior. Sin comparación, el margen en pesos.
+	measure 'Texto Margen' =
+			IF (
+			    [Hay Comparación],
+			    FORMAT ( ROUND ( ( [Margen %] - [Margen % AA] ) * 100, 1 ), "+0.0;-0.0;0.0", "es-AR" ) & " pp vs año anterior (" & FORMAT ( [Margen % AA], "0.0%", "es-AR" ) & ")",
+			    "$" & FORMAT ( [Margen Bruto] / 1000000, "#,0", "es-AR" ) & " M de margen bruto"
+			)
+		displayFolder: 8. Textos del tablero
+
+	/// Primero el objetivo y después cuánto faltó o sobró, en millones.
+	measure 'Texto Cumplimiento' =
+			VAR Dif = [Ventas Netas] - [Objetivo]
+			VAR Obj = "Objetivo $" & FORMAT ( [Objetivo] / 1000000, "#,0", "es-AR" ) & " M  ·  "
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [Objetivo] ), "Sin objetivo cargado",
+			        Dif >= 0, Obj & "superado por $" & FORMAT ( Dif / 1000000, "#,0", "es-AR" ) & " M",
+			        Obj & "faltaron $" & FORMAT ( -Dif / 1000000, "#,0", "es-AR" ) & " M"
+			    )
+		displayFolder: 8. Textos del tablero
+
+	/// Diferencia en puntos de participación. Con un local físico elegido no aplica.
+	measure 'Texto Online' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [% Online] ), "No aplica a un local físico",
+			    [Hay Comparación], FORMAT ( ROUND ( ( [% Online] - [% Online AA] ) * 100, 1 ), "+0.0;-0.0;0.0", "es-AR" ) & " pp vs año anterior (" & FORMAT ( [% Online AA], "0.0%", "es-AR" ) & ")",
+			    "$" & FORMAT ( CALCULATE ( [Ventas Netas], Locales[canal] = "Online" ) / 1000000, "#,0", "es-AR" ) & " M vendidos online"
+			)
+		displayFolder: 8. Textos del tablero
+
+	/// Colores para el formato condicional (Formato > fx > Valor de campo). Naranja si el local quedó abajo del objetivo.
+	measure 'Color Desvío' = IF ( [Desvío vs Objetivo %] < 0, "#EB6834", "#2A78D6" )
+		displayFolder: 9. Formato
+
+	/// Fondo de la celda de cumplimiento: rojo si quedó más de 3 puntos abajo, amarillo si quedó cerca, verde si cumplió.
+	measure 'Color Cumplimiento' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Cumplimiento %] ), BLANK (),
+			    [Cumplimiento %] < 0.97, "#FBD9CC",
+			    [Cumplimiento %] < 1, "#FFF1C2",
+			    "#D3F0E3"
+			)
+		displayFolder: 9. Formato
+
+	/// Subtítulo del encabezado: qué locales, qué período y contra qué se compara. Cambia con los filtros.
+	measure 'Texto Encabezado' =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			VAR Desde = MIN ( Calendario[Date] )
+			VAR Hasta = MIN ( MAX ( Calendario[Date] ), UltimaFecha )
+			VAR Periodo =
+			    SWITCH (
+			        TRUE (),
+			        YEAR ( Desde ) = YEAR ( Hasta ) && MONTH ( Desde ) = MONTH ( Hasta ), FORMAT ( Desde, "mmmm \d\e yyyy", "es-AR" ),
+			        YEAR ( Desde ) = YEAR ( Hasta ), FORMAT ( Desde, "mmmm", "es-AR" ) & " a " & FORMAT ( Hasta, "mmmm \d\e yyyy", "es-AR" ),
+			        FORMAT ( Desde, "mmmm \d\e yyyy", "es-AR" ) & " a " & FORMAT ( Hasta, "mmmm \d\e yyyy", "es-AR" )
+			    )
+			VAR Comparacion =
+			    IF (
+			        HASONEVALUE ( Calendario[Año] ) && NOT ISBLANK ( [Ventas AA] ),
+			        ", contra el mismo período de " & ( YEAR ( Desde ) - 1 )
+			    )
+			VAR Alcance =
+			    SWITCH (
+			        TRUE (),
+			        ISFILTERED ( Locales[nombre] ) && HASONEVALUE ( Locales[nombre] ), VALUES ( Locales[nombre] ),
+			        ISFILTERED ( Locales[nombre] ), COUNTROWS ( VALUES ( Locales[nombre] ) ) & " locales elegidos",
+			        ISFILTERED ( Locales[canal] ) && HASONEVALUE ( Locales[canal] ),
+			            IF ( VALUES ( Locales[canal] ) = "Online", "Tienda online", "Las 7 tiendas físicas" ),
+			        "Las 7 tiendas y el canal online"
+			    )
+			RETURN
+			    Alcance & "  ·  " & Periodo & Comparacion & "  ·  Datos al " & FORMAT ( UltimaFecha, "dd/mm/yyyy", "es-AR" )
+		displayFolder: 8. Textos del tablero
+
+	/// Color del subtítulo de cada tarjeta: verde si mejoró contra el año anterior, rojo si empeoró, gris sin año elegido.
+	measure 'Color Texto Ventas' =
+			IF (
+			    HASONEVALUE ( Calendario[Año] ) && NOT ISBLANK ( [Ventas AA] ),
+			    IF ( [Crec. Ventas %] >= 0, "#1B7F5A", "#C8501F" ),
+			    "#6B7685"
+			)
+		displayFolder: 9. Formato
+
+	/// Ticket contra el año anterior.
+	measure 'Color Texto Ticket' =
+			IF (
+			    HASONEVALUE ( Calendario[Año] ) && NOT ISBLANK ( [Ventas AA] ),
+			    IF ( [Ticket Promedio] >= [Ticket Promedio AA], "#1B7F5A", "#C8501F" ),
+			    "#6B7685"
+			)
+		displayFolder: 9. Formato
+
+	/// Margen contra el año anterior.
+	measure 'Color Texto Margen' =
+			IF (
+			    HASONEVALUE ( Calendario[Año] ) && NOT ISBLANK ( [Ventas AA] ),
+			    IF ( [Margen %] >= [Margen % AA], "#1B7F5A", "#C8501F" ),
+			    "#6B7685"
+			)
+		displayFolder: 9. Formato
+
+	/// Participación online contra el año anterior.
+	measure 'Color Texto Online' =
+			IF (
+			    HASONEVALUE ( Calendario[Año] ) && NOT ISBLANK ( [Ventas AA] ),
+			    IF ( [% Online] >= [% Online AA], "#1B7F5A", "#C8501F" ),
+			    "#6B7685"
+			)
+		displayFolder: 9. Formato
+
+	/// El cumplimiento no depende del año anterior: verde si llegó al objetivo.
+	measure 'Color Texto Cumplimiento' = IF ( [Cumplimiento %] >= 1, "#1B7F5A", "#C8501F" )
+		displayFolder: 9. Formato
+
+	/// Verdadero si hay un solo año elegido y ese año tiene año anterior con datos. Las tarjetas lo usan para decidir qué mostrar.
+	measure 'Hay Comparación' = HASONEVALUE ( Calendario[Año] ) && NOT ISBLANK ( [Ventas AA] )
+		displayFolder: 9. Formato
+
+	/// Lectura rápida: días-producto sin stock y el local más afectado.
+	measure 'Clave Stock' =
+			VAR t = ADDCOLUMNS ( VALUES ( Locales[nombre] ), "@s", [Días sin Stock] )
+			VAR Peor = TOPN ( 1, FILTER ( t, [@s] > 0 ), [@s], DESC )
+			RETURN
+			    IF (
+			        [Días sin Stock] > 0,
+			        FORMAT ( [Días sin Stock], "#,0", "es-AR" ) & " días-producto  ·  más en " & MAXX ( Peor, Locales[nombre] & " (" & [@s] & ")" ),
+			        "Sin quiebres en el período"
+			    )
+		displayFolder: 8. Textos del tablero
+
+	/// Color del subtítulo de unidades: según el crecimiento total en unidades.
+	measure 'Color Texto Unidades' =
+			IF (
+			    [Hay Comparación],
+			    IF ( [Crec. Unidades %] >= 0, "#1B7F5A", "#C8501F" ),
+			    "#6B7685"
+			)
+		displayFolder: 9. Formato
+
+	/// Para un año completo que se compara con uno en curso (2025 contra 2026): la fecha equivalente al último día con datos. Vacío en cualquier otro caso.
+	measure 'Corte Comparable' =
+			VAR UltimaFecha = CALCULATE ( MAX ( Ventas[fecha] ), ALL ( Ventas ) )
+			VAR Hasta = MAX ( Calendario[Date] )
+			VAR Corte = DATE ( YEAR ( Hasta ), MONTH ( UltimaFecha ), DAY ( UltimaFecha ) )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Calendario[Año] ) && YEAR ( Hasta ) = YEAR ( UltimaFecha ) - 1
+			            && Hasta > Corte && MIN ( Calendario[Date] ) <= Corte,
+			        Corte
+			    )
+		displayFolder: 9. Formato
+
+	/// "de enero a noviembre": el tramo que se compara con el año en curso.
+	measure 'Texto Tramo' =
+			VAR Corte = [Corte Comparable]
+			VAR Desde = MIN ( Calendario[Date] )
+			RETURN
+			    IF (
+			        MONTH ( Desde ) = MONTH ( Corte ),
+			        "en " & FORMAT ( Corte, "mmmm", "es-AR" ),
+			        "de " & FORMAT ( Desde, "mmmm", "es-AR" ) & " a " & FORMAT ( Corte, "mmmm", "es-AR" )
+			    )
+		displayFolder: 8. Textos del tablero
+
+	/// Lectura rápida: el local más lejos del objetivo en el período filtrado.
+	measure 'Clave Más Abajo' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Locales[nombre] ), "@d", [Desvío vs Objetivo %] ), NOT ISBLANK ( [@d] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@d], ASC ), Locales[nombre] & "  ·  " & FORMAT ( [@d], "+0.0%;-0.0%", "es-AR" ) )
+		displayFolder: 8. Textos del tablero
+
+	/// Lectura rápida: el local mejor ubicado contra el objetivo.
+	measure 'Clave Mejor' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Locales[nombre] ), "@d", [Desvío vs Objetivo %] ), NOT ISBLANK ( [@d] ) )
+			RETURN MAXX ( TOPN ( 1, t, [@d], DESC ), Locales[nombre] & "  ·  " & FORMAT ( [@d], "+0.0%;-0.0%", "es-AR" ) )
+		displayFolder: 8. Textos del tablero
+
+	/// Lectura rápida: la categoría que más creció en unidades o, sin comparación, la que más vendió.
+	measure 'Clave Categoría' =
+			IF (
+			    [Hay Comparación],
+			    MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( Productos[categoria] ), "@c", [Crec. Unidades %] ), [@c], DESC ),
+			           Productos[categoria] & "  ·  " & FORMAT ( [@c], "+0.0%;-0.0%", "es-AR" ) & " en unidades" ),
+			    MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( Productos[categoria] ), "@v", [Ventas Netas] ), [@v], DESC ),
+			           Productos[categoria] & "  ·  $" & FORMAT ( [@v] / 1000000, "#,0", "es-AR" ) & " M" )
+			)
+		displayFolder: 8. Textos del tablero
 
 	partition Medidas = m
 		mode: import

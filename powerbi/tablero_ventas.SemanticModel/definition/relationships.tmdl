@@ -1,18 +1,3 @@
-relationship 7c4cbd2b-105b-4a8e-82a9-bec1f9aa59fe
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Locales.apertura
-	toColumn: LocalDateTable_f4282bcc-de38-4492-88b6-053def2fea18.Date
-
-relationship e1917d47-faa0-4cd7-b217-e2f880ef96d8
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Promociones.inicio
-	toColumn: LocalDateTable_26801b4b-0b6f-46d4-9f90-500ccf31b75f.Date
-
-relationship 9973c730-ac70-4030-abe5-be415e7edd97
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Promociones.fin
-	toColumn: LocalDateTable_ed844ecb-89a3-4a82-86c0-09a90972199e.Date
-
 relationship AutoDetected_3a6f2f2b-c12e-4e27-9417-f59add4f02d2
 	fromColumn: Ventas.local_id
 	toColumn: Locales.local_id

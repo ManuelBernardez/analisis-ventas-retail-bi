@@ -35,6 +35,7 @@ table Calendario
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Mes nombre]
+		sortByColumn: Mes
 
 		annotation SummarizationSetBy = Automatic
 
@@ -62,9 +63,9 @@ table Calendario
 				    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2026, 12, 31 ) ),
 				    "Año", YEAR ( [Date] ),
 				    "Mes", MONTH ( [Date] ),
-				    "Mes nombre", FORMAT ( [Date], "mmm" ),
+				    "Mes nombre", FORMAT ( [Date], "mmm", "es-AR" ),
 				    "Año-Mes", FORMAT ( [Date], "yyyy-mm" ),
-				    "Día semana", FORMAT ( [Date], "dddd" )
+				    "Día semana", FORMAT ( [Date], "dddd", "es-AR" )
 				)
 
 	annotation PBI_Id = 6fb0f50d3c04445f81461d9bdf2cfbbe

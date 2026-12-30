@@ -57,11 +57,6 @@ table Locales
 		summarizeBy: none
 		sourceColumn: apertura
 
-		variation Variation
-			isDefault
-			relationship: 7c4cbd2b-105b-4a8e-82a9-bec1f9aa59fe
-			defaultHierarchy: LocalDateTable_f4282bcc-de38-4492-88b6-053def2fea18.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -70,7 +65,7 @@ table Locales
 		mode: import
 		source =
 				let
-				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\locales.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Origen = Csv.Document(File.Contents(CarpetaProyecto & "datos\locales.csv"),[Delimiter=";", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"local_id", type text}, {"nombre", type text}, {"localidad", type text}, {"provincia", type text}, {"canal", type text}, {"m2", Int64.Type}, {"apertura", type date}})
 				in

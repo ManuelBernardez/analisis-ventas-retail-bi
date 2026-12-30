@@ -24,11 +24,6 @@ table Promociones
 		summarizeBy: none
 		sourceColumn: inicio
 
-		variation Variation
-			isDefault
-			relationship: e1917d47-faa0-4cd7-b217-e2f880ef96d8
-			defaultHierarchy: LocalDateTable_26801b4b-0b6f-46d4-9f90-500ccf31b75f.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -39,11 +34,6 @@ table Promociones
 		lineageTag: 16b434a9-1ff4-4a99-9288-94387075b1a2
 		summarizeBy: none
 		sourceColumn: fin
-
-		variation Variation
-			isDefault
-			relationship: 9973c730-ac70-4030-abe5-be415e7edd97
-			defaultHierarchy: LocalDateTable_ed844ecb-89a3-4a82-86c0-09a90972199e.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -86,7 +76,7 @@ table Promociones
 		mode: import
 		source =
 				let
-				    Origen = Csv.Document(File.Contents("F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\datos\promociones.csv"),[Delimiter=";", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Origen = Csv.Document(File.Contents(CarpetaProyecto & "datos\promociones.csv"),[Delimiter=";", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"promo_id", type text}, {"nombre", type text}, {"inicio", type date}, {"fin", type date}, {"tipo", type text}, {"valor", Int64.Type}, {"canal", type text}, {"categoria", type text}})
 				in

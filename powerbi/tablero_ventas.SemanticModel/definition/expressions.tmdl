@@ -1,0 +1,7 @@
+/// Carpeta raíz del proyecto, terminada en barra. Si se clona el repo en otro lugar, se cambia solo este valor
+/// (Inicio > Transformar datos > Editar parámetros).
+expression CarpetaProyecto = "F:\VisualStudioCode\Proyectos\Práctica BI y Automatizaciones - Pequeños Pasos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6792f408-a56a-a61f-9dfe-89a467befd97
+
+	annotation PBI_ResultType = Text
+
